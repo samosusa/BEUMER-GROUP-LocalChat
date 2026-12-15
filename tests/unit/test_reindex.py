@@ -2,13 +2,13 @@ from datetime import datetime
 
 import pytest
 
-from src.db import SessionLocal
+from src.infrastructure.db import SessionLocal
 from src.ingest.embedder import EmbeddingModel, embedding_adapter
 from src.ingest.vector_store import FaissVectorStore
 from src.models.chunk import Chunk
 from src.models.document import Document
 from src.models.reindex_job import ReindexJob
-from src.reindex import run_reindex_job
+from src.jobs.reindex import run_reindex_job
 
 
 class _FakeSentenceTransformer:

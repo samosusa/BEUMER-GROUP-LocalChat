@@ -1,5 +1,5 @@
 """Conversation benchmark CLI: compares retrieval/history settings on scripted multi-turn
-conversations and on the single-question set. See src/conversation_benchmark.py for what is
+conversations and on the single-question set. See src/jobs/conversation_benchmark.py for what is
 measured and why.
 
 Runs in its own database and vector directory under data/eval_runs/<timestamp>/, so it never
@@ -55,13 +55,13 @@ def main() -> None:
     from sqlalchemy import create_engine
     from sqlalchemy.orm import sessionmaker
 
-    from src import conversation_benchmark as bench
-    from src import llm_adapter as llm
-    from src.db import Base
+    from src.jobs import conversation_benchmark as bench
+    from src.answering import llm_adapter as llm
+    from src.infrastructure.db import Base
     from src.ingest.pipeline import run_pipeline
     from src.models.ingestion_job import IngestionJob
     from src.models.project import Project  # noqa: F401 - registers `projects`; Document FKs into it
-    from src.rag_eval import judge
+    from src.jobs.rag_eval import judge
 
     variants = args.variants or list(bench.VARIANTS)
     unknown = [name for name in variants if name not in bench.VARIANTS]

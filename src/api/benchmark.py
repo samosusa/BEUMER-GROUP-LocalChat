@@ -6,10 +6,10 @@ from fastapi import APIRouter, BackgroundTasks, Depends, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from src.benchmark import run_benchmark_job
-from src.db import SessionLocal, get_db
-from src.errors import AppError
-from src.llm_adapter import VALID_DEVICES, gpu_available, list_model_files
+from src.jobs.benchmark import run_benchmark_job
+from src.infrastructure.db import SessionLocal, get_db
+from src.infrastructure.errors import AppError
+from src.answering.llm_adapter import VALID_DEVICES, gpu_available, list_model_files
 from src.models.benchmark_job import BenchmarkJob
 from src.models.eval_result import EvalResult
 

@@ -465,7 +465,7 @@ export const api = {
 
   // --- vector-DB capacity sweep ----------------------------------------------
   // No model or device axis: the subject under test is the FAISS vector store itself, swept
-  // over a fixed set of document-count checkpoints. See src/vector_capacity_benchmark.py.
+  // over a fixed set of document-count checkpoints. See src/jobs/vector_capacity_benchmark.py.
 
   getVectorCapacityBenchmark: async (signal?: AbortSignal): Promise<VectorCapacityResponse> =>
     LIVE

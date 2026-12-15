@@ -6,9 +6,9 @@ from fastapi import APIRouter, BackgroundTasks, Depends, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from src.db import SessionLocal, get_db
-from src.embedding_benchmark import run_embedding_benchmark_job
-from src.errors import AppError
+from src.infrastructure.db import SessionLocal, get_db
+from src.jobs.embedding_benchmark import run_embedding_benchmark_job
+from src.infrastructure.errors import AppError
 from src.ingest.embedder import (
     EMBEDDING_MODELS,
     EmbeddingModelNotFoundError,
@@ -18,7 +18,7 @@ from src.ingest.embedder import (
 from src.models.embedding_benchmark_job import EmbeddingBenchmarkJob
 from src.models.embedding_eval_result import EmbeddingEvalResult
 from src.models.reindex_job import ReindexJob
-from src.reindex import run_reindex_job
+from src.jobs.reindex import run_reindex_job
 
 router = APIRouter()
 
@@ -150,7 +150,7 @@ def set_active_model(
     # Switching embedding models is not a pure state flip the way /models/active is for the
     # chat LLM: every document already indexed under the old model has vectors in a
     # different, now-incompatible space, so a switch always queues a full re-embed of the
-    # existing corpus (see src/reindex.py) rather than offering a way to skip it. The model
+    # existing corpus (see src/jobs/reindex.py) rather than offering a way to skip it. The model
     # swap itself blocks (same cost as loading any other sentence-transformers model); the
     # corpus-wide re-embed that follows does not, hence 202 plus a job id to poll.
     _validate_model_name(payload.model)

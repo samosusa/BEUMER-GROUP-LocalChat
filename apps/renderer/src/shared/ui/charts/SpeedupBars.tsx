@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MAX_COLUMN_WIDTH, bandScale, tooltipFlipsBelow } from './scale';
+import { MAX_COLUMN_WIDTH, bandScale, tooltipFlipsBelow, truncateLabel } from './scale';
 import { useElementWidth } from './useElementWidth';
 import styles from './Chart.module.css';
 
@@ -25,6 +25,9 @@ const ROW_HEIGHT = 34;
 /** Room either side of the baseline keeps for its own "CPU (1×)" label, even when every bar
  *  leans the same way and that side would otherwise collapse to nothing. */
 const MIN_SIDE = 48;
+/** Keeps a long model name from bleeding past the chart's own left edge: the gutter minus
+ *  this is the most a row label is allowed to fill before it gets truncated. */
+const LABEL_EDGE_PAD = 8;
 /** Candidate gridlines, as powers of two either side of the baseline. */
 const TICK_CANDIDATES = [0.25, 0.5, 1, 2, 4, 8, 16];
 
@@ -133,7 +136,8 @@ export function SpeedupBars({ rows, baselineLabel, caption }: SpeedupBarsProps) 
                   textAnchor="end"
                   dominantBaseline="middle"
                 >
-                  {row.label}
+                  {truncateLabel(row.label, PAD.left - 10 - LABEL_EDGE_PAD)}
+                  <title>{row.label}</title>
                 </text>
                 <rect
                   x={x}

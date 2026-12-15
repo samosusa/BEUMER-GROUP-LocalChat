@@ -246,7 +246,7 @@ export function valueFor(
   return reduceValues(values, metric.reduce);
 }
 
-/** Every prompt a run measured, in the order src/benchmark.py asks them. */
+/** Every prompt a run measured, in the order src/jobs/benchmark.py asks them. */
 const PROMPT_ORDER = ['simple', 'moderate', 'complex'];
 
 export function promptsMeasured(runs: ModelBenchmarkRun[]): string[] {

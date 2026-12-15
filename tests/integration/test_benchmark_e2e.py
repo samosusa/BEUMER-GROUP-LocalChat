@@ -1,13 +1,13 @@
 from fastapi.testclient import TestClient
 
-from src.app import app
-from src.db import SessionLocal
+from src.infrastructure.app import app
+from src.infrastructure.db import SessionLocal
 
 client = TestClient(app)
 
 
 def fake_process_benchmark(job_id: int) -> None:
-    from src.benchmark import BenchmarkRow, run_benchmark_job
+    from src.jobs.benchmark import BenchmarkRow, run_benchmark_job
 
     def fake_run_one(model_path, device, prompt_spec):
         return BenchmarkRow(
@@ -28,7 +28,7 @@ def fake_process_benchmark(job_id: int) -> None:
             peak_vram_mb=None,
         )
 
-    import src.benchmark as benchmark_module
+    import src.jobs.benchmark as benchmark_module
 
     original_run_one = benchmark_module.run_one
     benchmark_module.run_one = fake_run_one

@@ -8,12 +8,12 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from src.api.projects import get_project_or_404
-from src.db import get_db
-from src.errors import AppError
+from src.infrastructure.db import get_db
+from src.infrastructure.errors import AppError
 from src.models.conversation import Conversation
 from src.models.message import Message
-from src.rag_service import HISTORY_TURNS, History, answer, is_refusal
-from src.validation import ROOT, validate_against_schema
+from src.answering.rag_service import HISTORY_TURNS, History, answer, is_refusal
+from src.infrastructure.validation import ROOT, validate_against_schema
 
 router = APIRouter()
 

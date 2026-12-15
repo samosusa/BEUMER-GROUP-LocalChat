@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 from typing import Any
 
-from src.errors import AppError
+from src.infrastructure.errors import AppError
 
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 def validate_against_schema(payload: dict[str, Any], schema_path: str | Path) -> None:

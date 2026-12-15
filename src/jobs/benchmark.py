@@ -23,12 +23,12 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from src.complexity import measure_complexity
-from src.llm_adapter import MODELS_DIR, gpu_available, llm_adapter
+from src.answering.complexity import measure_complexity
+from src.answering.llm_adapter import MODELS_DIR, gpu_available, llm_adapter
 from src.models.benchmark_job import BenchmarkJob
 from src.models.eval_result import EvalResult
 
-# One prompt per complexity tier (see src/complexity.py) so a benchmark run reports
+# One prompt per complexity tier (see src/answering/complexity.py) so a benchmark run reports
 # latency/throughput broken down by how hard the prompt is, not just a single fixed
 # question - a model that's fast on a one-fact lookup may not stay fast on a multi-part
 # reasoning prompt with more context to attend to. Tiers below are verified by

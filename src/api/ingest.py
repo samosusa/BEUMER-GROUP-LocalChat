@@ -10,14 +10,14 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from src.api.projects import get_project_or_404
-from src.db import SessionLocal, get_db
-from src.errors import AppError
+from src.infrastructure.db import SessionLocal, get_db
+from src.infrastructure.errors import AppError
 from src.ingest.chunker import chunk_file
 from src.ingest.loader import SUPPORTED_SUFFIXES
 from src.ingest.pipeline import run_pipeline
 from src.models.ingestion_job import IngestionJob
-from src.utils import ensure_unique_checksum, file_checksum
-from src.validation import ROOT, validate_against_schema
+from src.infrastructure.utils import ensure_unique_checksum, file_checksum
+from src.infrastructure.validation import ROOT, validate_against_schema
 
 
 router = APIRouter()

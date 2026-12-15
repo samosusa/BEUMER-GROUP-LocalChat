@@ -6,8 +6,8 @@ from fastapi import APIRouter, Depends, Response, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from src.db import get_db
-from src.errors import AppError
+from src.infrastructure.db import get_db
+from src.infrastructure.errors import AppError
 from src.ingest.vector_store import FaissVectorStore
 from src.models.document import Document
 from src.models.project import Project

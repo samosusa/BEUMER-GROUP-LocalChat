@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from src.errors import AppError, app_error_handler
+from src.infrastructure.errors import AppError, app_error_handler
 
 
 def test_app_error_has_standard_json_shape_and_status():

@@ -8,11 +8,11 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from src.api.projects import get_project_or_404
-from src.db import get_db
-from src.errors import AppError
+from src.infrastructure.db import get_db
+from src.infrastructure.errors import AppError
 from src.ingest.vector_store import FaissVectorStore
 from src.models.document import Document
-from src.utils import ensure_unique_checksum, file_checksum
+from src.infrastructure.utils import ensure_unique_checksum, file_checksum
 
 router = APIRouter()
 

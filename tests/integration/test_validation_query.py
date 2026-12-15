@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from src.app import app
+from src.infrastructure.app import app
 
 
 client = TestClient(app)
@@ -23,7 +23,7 @@ def test_query_over_max_length_returns_validation_error():
 
 
 def test_empty_corpus_returns_not_found(monkeypatch):
-    import src.rag_service as rag_service
+    import src.answering.rag_service as rag_service
 
     monkeypatch.setattr(
         rag_service,

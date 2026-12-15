@@ -14,7 +14,7 @@ const LIVE = process.env.LOCALCHAT_SERVICE === 'live';
 /**
  * The service's own routes, proxied through the dev server in live mode.
  *
- * `src/app.py` installs no CORS middleware, so a page on http://localhost:5173 calling
+ * `src/infrastructure/app.py` installs no CORS middleware, so a page on http://localhost:5173 calling
  * http://127.0.0.1:8000 is refused by the browser before the request is even sent. Proxying
  * makes those calls same-origin, which means the interface can be developed against the
  * real service today without a backend change.

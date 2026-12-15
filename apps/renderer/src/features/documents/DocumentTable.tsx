@@ -27,7 +27,7 @@ const STATUS_LABEL: Record<IngestionStatus, string> = {
   failed: 'failed',
 };
 
-/** Readability of the parsed text (src/complexity.py) — a document property, distinct from
+/** Readability of the parsed text (src/answering/complexity.py) — a document property, distinct from
  *  ingestion status, so it gets its own column rather than living inside the meta line. */
 const COMPLEXITY_TONE: Record<ComplexityTier, Tone> = {
   simple: 'success',

@@ -1,12 +1,12 @@
 """Conversation benchmark: does a retrieval or history change make multi-turn answers better
 or worse?
 
-Single-question benchmarks (src/rag_eval.py) cannot see the changes this measures. Query
+Single-question benchmarks (src/jobs/rag_eval.py) cannot see the changes this measures. Query
 rewriting, compact history, fusing the rewrite with the user's own words and the focus
 document only do anything on the second turn of a conversation and later. So this module
 replays scripted conversations (data/eval/conversations/) turn by turn, building history and
 the focus document exactly as src/api/conversations.py does. It runs each conversation once
-per settings variant (src/rag_config.py), with the same corpus, model and questions, so the
+per settings variant (src/answering/rag_config.py), with the same corpus, model and questions, so the
 only difference between two rows of the summary is the setting being compared.
 
 It also runs a retrieval-only pass over the single-question set (data/eval/demo_qa_pairs.json),
@@ -24,7 +24,7 @@ judge:
   selected      how many passages the model was given
 
 With `answers=True` each turn is also generated and graded by the active LLM against a
-reference answer (the same same-model-judge caveat as src/rag_eval.py applies). Questions
+reference answer (the same same-model-judge caveat as src/jobs/rag_eval.py applies). Questions
 whose answer is not in the corpus are scored on whether the system said so.
 """
 
@@ -39,10 +39,10 @@ from typing import Any, Callable
 
 from sqlalchemy.orm import Session
 
-from src import rag_config, rag_service
-from src.rag_config import RagSettings
+from src.answering import rag_config, rag_service
+from src.answering.rag_config import RagSettings
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 CONVERSATION_DATASET = ROOT / "data" / "eval" / "conversations" / "demo_conversations.json"
 QA_DATASET = ROOT / "data" / "eval" / "demo_qa_pairs.json"
 

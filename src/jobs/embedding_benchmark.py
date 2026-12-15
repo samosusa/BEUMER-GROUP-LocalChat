@@ -1,11 +1,11 @@
 """Background benchmark harness for embedding models, same job-row-updated-as-it-goes shape
-as src/benchmark.py (the LLM benchmark), timing sentence-transformers model load + encoding
+as src/jobs/benchmark.py (the LLM benchmark), timing sentence-transformers model load + encoding
 on CPU instead of GGUF load + generation. No device axis: every embedding model this app
 offers (see src/ingest/embedder.py) runs on CPU only, matching how the embedder is already
 hardcoded today.
 
 Each row loads its own EmbeddingModel instance directly rather than going through the shared
-embedding_adapter, mirroring how src/benchmark.py's run_one loads its own Llama instance
+embedding_adapter, mirroring how src/jobs/benchmark.py's run_one loads its own Llama instance
 directly - so a benchmark run never disturbs whatever model /embeddings/active currently has
 loaded for live ingestion/retrieval.
 """

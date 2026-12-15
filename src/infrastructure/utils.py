@@ -5,7 +5,7 @@ from pathlib import Path
 
 from sqlalchemy.orm import Session
 
-from src.errors import AppError
+from src.infrastructure.errors import AppError
 from src.models.document import Document
 
 

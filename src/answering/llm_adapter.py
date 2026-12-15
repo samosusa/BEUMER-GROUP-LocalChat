@@ -8,7 +8,7 @@ from threading import RLock
 from typing import Any
 
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 MODELS_DIR = ROOT / "data" / "models"
 DEFAULT_MODEL_PATH = ROOT / "data" / "models" / "Llama-3.2-3B-Instruct-Q5_K_M.gguf"
 DEFAULT_DEVICE = "cpu"

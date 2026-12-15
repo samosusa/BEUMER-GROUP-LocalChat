@@ -270,7 +270,7 @@ export type RagEvalDatasetsResponse = z.infer<typeof RagEvalDatasetsResponse>;
 
 export const StartRagEvalRequest = z.object({
   projectId: z.string().nullable(),
-  /** Matches the service's own default (src/rag_eval.py DEFAULT_DATASET_ID). */
+  /** Matches the service's own default (src/jobs/rag_eval.py DEFAULT_DATASET_ID). */
   datasetId: z.string().default('rag_qa_pairs'),
 });
 export type StartRagEvalRequest = z.infer<typeof StartRagEvalRequest>;

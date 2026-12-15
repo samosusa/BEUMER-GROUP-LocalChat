@@ -5,16 +5,16 @@ from dataclasses import dataclass, field
 
 from sqlalchemy.orm import Session
 
-from src import llm_adapter, rag_config
-from src.complexity import TIER_PARAMS, QueryComplexity, measure_complexity
-from src.conversation_context import (
+from src.answering import llm_adapter, rag_config
+from src.answering.complexity import TIER_PARAMS, QueryComplexity, measure_complexity
+from src.answering.conversation_context import (
     ResolvedQuery,
     first_sentence,
     looks_like_followup,
     resolve_search_query,
 )
-from src.fusion import reciprocal_rank_fusion
-from src.retriever import RetrievedChunk, retrieve_chunks
+from src.answering.fusion import reciprocal_rank_fusion
+from src.answering.retriever import RetrievedChunk, retrieve_chunks
 
 MIN_SIMILARITY = 0.35
 
@@ -258,7 +258,7 @@ def gather_evidence(
 
     # Retrieval gets a standalone rewrite; generation still gets the user's own words plus
     # the dialogue (see build_prompt). One string cannot serve both - that is what
-    # src/conversation_context.py exists to explain and fix.
+    # src/answering/conversation_context.py exists to explain and fix.
     resolved = resolve_search_query(question, recent_history)
     search_query = resolved.search_query
 

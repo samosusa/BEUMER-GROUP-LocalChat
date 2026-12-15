@@ -17,7 +17,7 @@ gets imported, however many other machines' data already exists.
 
 The CSV is already a 3-prompt-sweep summary per model/device (it carries `samples` and
 `tok_s_min`/`tok_s_max` instead of one row per prompt), not the per-prompt shape
-src/benchmark.py writes - so imported rows leave prompt_label/complexity_tier/question as
+src/jobs/benchmark.py writes - so imported rows leave prompt_label/complexity_tier/question as
 None rather than inventing a prompt that was never asked.
 """
 
@@ -32,7 +32,7 @@ from sqlalchemy.orm import Session
 from src.models.benchmark_job import BenchmarkJob
 from src.models.eval_result import EvalResult
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_CSV = ROOT / "data" / "exports" / "merged_benchmarks.csv"
 
 IMPORT_DETAIL = (
@@ -149,7 +149,7 @@ def seed_from_csv(db: Session, csv_path: Path = DEFAULT_CSV) -> int:
 
 
 if __name__ == "__main__":
-    from src.db import SessionLocal
+    from src.infrastructure.db import SessionLocal
 
     with SessionLocal() as session:
         count = seed_from_csv(session)

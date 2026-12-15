@@ -3,7 +3,7 @@
 #
 # Builds the renderer with LOCALCHAT_SERVICE=live (no mocks) and serves it behind nginx,
 # which reverse-proxies the service's routes to the "app" container so the browser's calls
-# stay same-origin — src/app.py installs no CORS middleware, so a direct cross-origin call
+# stay same-origin — src/infrastructure/app.py installs no CORS middleware, so a direct cross-origin call
 # from this container to the app container would otherwise be refused by the browser. See
 # docs/backend-wiring.md and docker/nginx.live.conf.
 #

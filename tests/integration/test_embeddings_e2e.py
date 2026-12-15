@@ -10,8 +10,8 @@ faked file-wide so every embedding model behaves like a small local one.
 import pytest
 from fastapi.testclient import TestClient
 
-from src.app import app
-from src.db import SessionLocal
+from src.infrastructure.app import app
+from src.infrastructure.db import SessionLocal
 from src.ingest.embedder import EmbeddingModel, embedding_adapter
 from src.models.document import Document
 

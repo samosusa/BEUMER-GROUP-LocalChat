@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-from src.app import app
-from src.db import SessionLocal
+from src.infrastructure.app import app
+from src.infrastructure.db import SessionLocal
 from src.models.conversation import Conversation
 from src.models.message import Message
 

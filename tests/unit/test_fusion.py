@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 
-from src.fusion import reciprocal_rank_fusion
+from src.answering.fusion import reciprocal_rank_fusion
 
 
 def hit(doc_id, chunk_index, score):

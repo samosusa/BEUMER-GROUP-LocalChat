@@ -4,7 +4,7 @@ from typing import Any
 from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from src.db import Base
+from src.infrastructure.db import Base
 
 
 class Message(Base):

@@ -4,8 +4,8 @@ from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from src.benchmark_seed import seed_from_csv
-from src.db import Base
+from src.jobs.benchmark_seed import seed_from_csv
+from src.infrastructure.db import Base
 from src.models.benchmark_job import BenchmarkJob
 from src.models.eval_result import EvalResult
 

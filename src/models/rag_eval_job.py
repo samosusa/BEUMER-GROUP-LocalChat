@@ -3,7 +3,7 @@ from datetime import datetime
 from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from src.db import Base
+from src.infrastructure.db import Base
 
 
 class RagEvalJob(Base):
@@ -11,7 +11,7 @@ class RagEvalJob(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     status: Mapped[str] = mapped_column(String, nullable=False)
-    # Which file under data/eval/ this run answered questions from (see src/rag_eval.py) -
+    # Which file under data/eval/ this run answered questions from (see src/jobs/rag_eval.py) -
     # recorded so a later reader of /rag-eval/results knows what a run actually tested.
     dataset: Mapped[str] = mapped_column(String, nullable=False)
     project_id: Mapped[int | None] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))

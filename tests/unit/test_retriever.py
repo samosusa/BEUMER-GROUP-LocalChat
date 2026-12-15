@@ -6,11 +6,11 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from src.db import Base
+from src.infrastructure.db import Base
 from src.models.chunk import Chunk
 from src.models.document import Document
 from src.models.project import Project  # noqa: F401 - registers `projects` on Base.metadata for create_all
-from src.retriever import retrieve
+from src.answering.retriever import retrieve
 
 
 def test_retrieve_orders_chunks_by_similarity(tmp_path, monkeypatch):
@@ -34,7 +34,7 @@ def test_retrieve_orders_chunks_by_similarity(tmp_path, monkeypatch):
         index.add(np.asarray([[0.2, 0.98], [1.0, 0.0]], dtype="float32"))
         vector_path = tmp_path / f"{document.id}.index"
         faiss.write_index(index, str(vector_path))
-        monkeypatch.setattr("src.retriever.embed_query", lambda texts: [[1.0, 0.0]])
+        monkeypatch.setattr("src.answering.retriever.embed_query", lambda texts: [[1.0, 0.0]])
 
         results = retrieve("question", db, top_k=2, vector_dir=tmp_path)
 
@@ -68,7 +68,7 @@ def test_retrieve_filters_to_documents_in_the_given_project(tmp_path, monkeypatc
             index = faiss.IndexFlatIP(2)
             index.add(np.asarray([[1.0, 0.0]], dtype="float32"))
             faiss.write_index(index, str(tmp_path / f"{document.id}.index"))
-        monkeypatch.setattr("src.retriever.embed_query", lambda texts: [[1.0, 0.0]])
+        monkeypatch.setattr("src.answering.retriever.embed_query", lambda texts: [[1.0, 0.0]])
 
         results = retrieve("question", db, top_k=5, vector_dir=tmp_path, project_id=1)
 
@@ -102,7 +102,7 @@ def test_retrieve_without_a_project_excludes_project_scoped_documents(tmp_path, 
             index = faiss.IndexFlatIP(2)
             index.add(np.asarray([[1.0, 0.0]], dtype="float32"))
             faiss.write_index(index, str(tmp_path / f"{document.id}.index"))
-        monkeypatch.setattr("src.retriever.embed_query", lambda texts: [[1.0, 0.0]])
+        monkeypatch.setattr("src.answering.retriever.embed_query", lambda texts: [[1.0, 0.0]])
 
         results = retrieve("question", db, top_k=5, vector_dir=tmp_path)
 
@@ -136,7 +136,7 @@ def test_retrieve_without_a_project_includes_also_general_documents(tmp_path, mo
             index = faiss.IndexFlatIP(2)
             index.add(np.asarray([[1.0, 0.0]], dtype="float32"))
             faiss.write_index(index, str(tmp_path / f"{document.id}.index"))
-        monkeypatch.setattr("src.retriever.embed_query", lambda texts: [[1.0, 0.0]])
+        monkeypatch.setattr("src.answering.retriever.embed_query", lambda texts: [[1.0, 0.0]])
 
         results = retrieve("question", db, top_k=5, vector_dir=tmp_path)
 
@@ -175,7 +175,7 @@ def test_retrieve_with_include_general_unions_project_and_general_documents(tmp_
             index = faiss.IndexFlatIP(2)
             index.add(np.asarray([[1.0, 0.0]], dtype="float32"))
             faiss.write_index(index, str(tmp_path / f"{document.id}.index"))
-        monkeypatch.setattr("src.retriever.embed_query", lambda texts: [[1.0, 0.0]])
+        monkeypatch.setattr("src.answering.retriever.embed_query", lambda texts: [[1.0, 0.0]])
 
         results = retrieve(
             "question", db, top_k=5, vector_dir=tmp_path, project_id=1, include_general=True
@@ -184,7 +184,7 @@ def test_retrieve_with_include_general_unions_project_and_general_documents(tmp_
     assert {result.chunk.text for result in results} == {"in-project text", "general text"}
 
 def test_keyword_tokens_keep_product_codes_whole_and_drop_stopwords():
-    from src.retriever import keyword_tokens
+    from src.answering.retriever import keyword_tokens
 
     assert keyword_tokens("What is the max throughput of the CrisBelt MSC800-2?") == [
         "max", "throughput", "crisbelt", "msc800-2",
@@ -192,7 +192,7 @@ def test_keyword_tokens_keep_product_codes_whole_and_drop_stopwords():
 
 
 def test_bm25_ranks_the_rarer_exact_term_first():
-    from src.retriever import bm25_rank
+    from src.answering.retriever import bm25_rank
 
     documents = [
         ("a", "conveyor belt tension is checked weekly"),
@@ -227,7 +227,7 @@ def test_hybrid_search_lifts_the_passage_that_contains_the_exact_term(tmp_path, 
     Base.metadata.create_all(engine)
     with sessionmaker(bind=engine)() as db:
         _two_chunk_document(tmp_path, db)
-        monkeypatch.setattr("src.retriever.embed_query", lambda texts: [[1.0, 0.0]])
+        monkeypatch.setattr("src.answering.retriever.embed_query", lambda texts: [[1.0, 0.0]])
 
         vector_only = retrieve("MSC800 settings", db, top_k=2, vector_dir=tmp_path, hybrid=False)
         hybrid = retrieve("MSC800 settings", db, top_k=2, vector_dir=tmp_path, hybrid=True)

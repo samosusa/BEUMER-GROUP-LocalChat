@@ -1,5 +1,5 @@
 """Background re-embed harness, same job-row-updated-as-it-goes shape as
-src/ingest/pipeline.py and src/benchmark.py: walks every already-indexed document, re-embeds
+src/ingest/pipeline.py and src/jobs/benchmark.py: walks every already-indexed document, re-embeds
 its stored Chunk.text with the newly-activated embedding model, and rebuilds its FAISS index -
 so switching embedding models (see POST /embeddings/active) never leaves old documents' vectors
 in a different, now-incompatible space than what new queries get embedded into. No re-parsing

@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# The FastAPI RAG service (src/app.py) — SQLite, FAISS, sentence-transformers, llama-cpp-python.
+# The FastAPI RAG service (src/infrastructure/app.py) — SQLite, FAISS, sentence-transformers, llama-cpp-python.
 # This is the service apps/health-service was a placeholder for; see docker-compose.yml.
 
 # --- builder: compile llama-cpp-python and other native deps -----------------
@@ -49,4 +49,4 @@ USER appuser
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)" || exit 1
 
-CMD ["sh", "-c", "python scripts/db_migrate.py up && exec uvicorn src.app:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "python scripts/db_migrate.py up && exec uvicorn src.infrastructure.app:app --host 0.0.0.0 --port ${PORT:-8000}"]

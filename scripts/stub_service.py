@@ -41,7 +41,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
-# Matches src/rag_service.py
+# Matches src/answering/rag_service.py
 MIN_SIMILARITY = 0.35
 CHUNKS_PER_DOCUMENT = 24
 # Long enough that the client's polling loop and progress states are actually exercised.
@@ -201,7 +201,7 @@ def run_ingestion(
 
 def run_benchmark(job_id: int) -> None:
     """
-    Walks each model x device combination, the way src/benchmark.py does: load the model,
+    Walks each model x device combination, the way src/jobs/benchmark.py does: load the model,
     generate a fixed prompt, record load time, time to first token and tokens per second.
 
     Deliberately slow. A real run loads several gigabytes per combination, and a benchmark
@@ -268,7 +268,7 @@ def run_benchmark(job_id: int) -> None:
 
 def documents_in_scope(project_id: int | None, include_general: bool) -> list:
     """
-    Mirrors src/retriever.py: project_id None means the project-LESS corpus, not everything.
+    Mirrors src/answering/retriever.py: project_id None means the project-LESS corpus, not everything.
     `include_general` is the 'both' mode - the project plus the unfiled documents.
     """
     if project_id is None:

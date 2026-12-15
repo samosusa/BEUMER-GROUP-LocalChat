@@ -2,7 +2,7 @@
 
 GPU support in `llama-cpp-python` is a **compile-time property of the installed build**, not
 a runtime setting. The Settings → Compute toggle in the interface only switches
-`n_gpu_layers` on a model that's already loaded (see `src/llm_adapter.py`); it can never make
+`n_gpu_layers` on a model that's already loaded (see `src/answering/llm_adapter.py`); it can never make
 GPU offload possible on a machine where the installed build doesn't have it. Getting GPU
 support onto a machine at all is the job of everything below, not the frontend.
 
@@ -91,7 +91,7 @@ the packaged `.exe` — that path only goes through the bare-metal prerequisites
 
 Given BEUMER's fleet is a mix of unknown/varied hardware (see the multi-machine benchmark CSV
 workflow in `docs/running-for-real.md`), and this app's RAG queries are prefill-heavy (a full
-document context is sent on every question, per `src/retriever.py`) — the phase where Vulkan
+document context is sent on every question, per `src/answering/retriever.py`) — the phase where Vulkan
 lags CUDA the most on NVIDIA hardware — the two backends aren't strictly interchangeable on
 performance grounds:
 

@@ -30,7 +30,7 @@ and `src/api/query.py` annotate with `str | None` without `from __future__ impor
 annotations`, so on 3.9 those expressions are evaluated at class-creation time and raise
 `TypeError: unsupported operand type(s) for |` from inside SQLAlchemy - which reads like a
 broken dependency rather than a wrong interpreter. The whole dependency tree installs
-happily first, so you find out twenty minutes in. `src/app.py` now refuses with a sentence
+happily first, so you find out twenty minutes in. `src/infrastructure/app.py` now refuses with a sentence
 that says which interpreter you are on, but the fix is the same: get a newer one.
 
 ```bash
@@ -146,7 +146,7 @@ Terminal 1, and leave it running:
 ```bash
 cd ~/BEUMER-GROUP-LocalChat
 source .venv/bin/activate
-python -m uvicorn src.app:app --reload
+python -m uvicorn src.infrastructure.app:app --reload
 ```
 
 **Check,** from a second terminal:
@@ -346,7 +346,7 @@ Models into `data\models\`, then the service:
 pip install "huggingface_hub[cli]"
 mkdir data\models
 hf download bartowski/Llama-3.2-3B-Instruct-GGUF Llama-3.2-3B-Instruct-Q5_K_M.gguf --local-dir data\models
-python -m uvicorn src.app:app
+python -m uvicorn src.infrastructure.app:app
 ```
 
 Drive the run from a second PowerShell window:

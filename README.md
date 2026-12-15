@@ -83,7 +83,7 @@ Install the Python dependencies, apply the SQLite migrations, and run the FastAP
 python -m pip install -r requirements.txt
 python scripts/db_migrate.py up
 pytest
-python -m uvicorn src.app:app --reload
+python -m uvicorn src.infrastructure.app:app --reload
 ```
 
 The database is stored locally at `data/app.db`. Use `python scripts/db_migrate.py status`
@@ -313,11 +313,11 @@ It inserts synthetic documents with fake, correctly-dimensioned embeddings (stan
 sentence-transformers, so the run isn't dominated by embedding speed) through the real
 ingestion pipeline, into a throwaway database and vector directory that are discarded once
 the run's summary numbers are recorded - your real corpus is never touched. See
-`src/vector_capacity_benchmark.py` for the full rationale.
+`src/jobs/vector_capacity_benchmark.py` for the full rationale.
 
 **What this measures is a degradation curve, not a capacity ceiling.** `src/ingest/vector_store.py`
 keeps one FAISS index file per document rather than one shared index, and every query
-(`src/retriever.py`) globs and loads _all_ of them before merging results. That design has no
+(`src/answering/retriever.py`) globs and loads _all_ of them before merging results. That design has no
 hard wall to hit - given enough disk and RAM you could keep inserting documents indefinitely,
 and neither SQLite nor FAISS individually have a practical ceiling anywhere near what matters
 here. It just keeps getting slower, continuously, the more documents are indexed. So "maximum
@@ -342,7 +342,7 @@ anything actually breaks. Treat that crossing point, not a crash, as "capacity" 
 
 ## Retrieval settings and the conversation benchmark (research/eval tooling)
 
-How a question finds its passages is controlled by `src/rag_config.py`. Every setting keeps
+How a question finds its passages is controlled by `src/answering/rag_config.py`. Every setting keeps
 the previous behaviour reachable, so a change can be measured against what it replaced:
 
 | Setting | Default | Previous behaviour | Env var |

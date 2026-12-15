@@ -1,7 +1,7 @@
 """Runs the labeled question set in data/eval/rag_qa_pairs.json end to end - real retrieval
 plus real generation, via src/rag_service.answer() - against whichever project's documents
-are currently ingested. Same job-row-updated-as-it-goes shape as src/benchmark.py and
-src/reindex.py.
+are currently ingested. Same job-row-updated-as-it-goes shape as src/jobs/benchmark.py and
+src/jobs/reindex.py.
 
 Each question is scored two different ways, and neither is a substitute for reading the
 actual vs. expected answer in the results table yourself:
@@ -30,12 +30,12 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from src import llm_adapter
+from src.answering import llm_adapter
 from src.models.rag_eval_job import RagEvalJob
 from src.models.rag_eval_result import RagEvalResult
-from src.rag_service import answer
+from src.answering.rag_service import answer
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 QA_DATASET_DIR = ROOT / "data" / "eval"
 # The dataset this app ships with; also the fallback when a caller doesn't ask for a
 # specific one, so existing callers (and the tests written before multi-dataset support)

@@ -8,13 +8,13 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from src.api.projects import get_project_or_404
-from src.db import SessionLocal, get_db
-from src.errors import AppError
+from src.infrastructure.db import SessionLocal, get_db
+from src.infrastructure.errors import AppError
 from src.ingest.embedder import embedding_adapter
-from src.llm_adapter import llm_adapter
+from src.answering.llm_adapter import llm_adapter
 from src.models.rag_eval_job import RagEvalJob
 from src.models.rag_eval_result import RagEvalResult
-from src.rag_eval import DEFAULT_DATASET_ID, describe_datasets, list_dataset_ids, run_rag_eval_job, summarize_results
+from src.jobs.rag_eval import DEFAULT_DATASET_ID, describe_datasets, list_dataset_ids, run_rag_eval_job, summarize_results
 
 router = APIRouter()
 

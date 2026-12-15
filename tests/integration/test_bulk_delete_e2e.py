@@ -12,8 +12,8 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
 
-from src.app import app
-from src.db import Base, get_db
+from src.infrastructure.app import app
+from src.infrastructure.db import Base, get_db
 from src.models.chunk import Chunk
 from src.models.conversation import Conversation
 from src.models.document import Document
@@ -29,7 +29,7 @@ def isolated_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     )
 
     # SQLite only enforces (and cascades on) foreign keys when this pragma is set per
-    # connection — src/db.py does the same for the app's own engine, but that listener is
+    # connection — src/infrastructure/db.py does the same for the app's own engine, but that listener is
     # attached to that specific engine object, not global, so a separately created test
     # engine needs its own or every cascade assertion here would silently no-op.
     @event.listens_for(engine, "connect")

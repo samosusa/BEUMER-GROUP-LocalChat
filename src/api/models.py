@@ -3,8 +3,8 @@ from __future__ import annotations
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from src.errors import AppError
-from src.llm_adapter import (
+from src.infrastructure.errors import AppError
+from src.answering.llm_adapter import (
     ModelNotFoundError,
     UnsupportedDeviceError,
     VALID_DEVICES,

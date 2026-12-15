@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from src.llm_adapter import (
+from src.answering.llm_adapter import (
     LLMAdapter,
     ModelNotFoundError,
     UnsupportedDeviceError,
@@ -71,7 +71,7 @@ def test_active_is_none_before_anything_loaded(models_dir: Path):
 
 
 def test_set_active_loads_requested_model_on_cpu(monkeypatch, models_dir: Path):
-    monkeypatch.setattr("src.llm_adapter.gpu_available", lambda: True)
+    monkeypatch.setattr("src.answering.llm_adapter.gpu_available", lambda: True)
     import llama_cpp
 
     monkeypatch.setattr(llama_cpp, "Llama", FakeLlama, raising=False)
@@ -127,7 +127,7 @@ def test_set_active_invalid_device_raises_value_error(models_dir: Path):
 
 
 def test_set_active_gpu_without_support_raises_clear_error(monkeypatch, models_dir: Path):
-    monkeypatch.setattr("src.llm_adapter.gpu_available", lambda: False)
+    monkeypatch.setattr("src.answering.llm_adapter.gpu_available", lambda: False)
 
     adapter = LLMAdapter(models_dir=models_dir)
     with pytest.raises(UnsupportedDeviceError):

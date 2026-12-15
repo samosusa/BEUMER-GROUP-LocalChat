@@ -109,7 +109,7 @@ class EmbeddingModel:
 
     def load(self) -> None:
         """Forces the model to load now rather than lazily on first embed() call - used by
-        the embedding benchmark (src/embedding_benchmark.py) so load time is measured on its
+        the embedding benchmark (src/jobs/embedding_benchmark.py) so load time is measured on its
         own instead of folded into the first encode() call's timing."""
         self._get_model()
 
@@ -119,7 +119,7 @@ class EmbeddingModel:
 
 
 class EmbeddingAdapter:
-    """The one place an embedding-model swap happens, mirroring src/llm_adapter.py's
+    """The one place an embedding-model swap happens, mirroring src/answering/llm_adapter.py's
     LLMAdapter: holds whichever EmbeddingModel is currently active and is what
     embed()/embed_query() (and therefore ingestion and retrieval) actually call."""
 

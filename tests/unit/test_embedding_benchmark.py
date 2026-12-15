@@ -1,6 +1,6 @@
 import pytest
 
-from src.embedding_benchmark import EMBEDDING_BENCHMARK_TEXTS, resolve_models, run_one
+from src.jobs.embedding_benchmark import EMBEDDING_BENCHMARK_TEXTS, resolve_models, run_one
 from src.ingest.embedder import EMBEDDING_MODELS, EmbeddingModel
 
 

@@ -6,11 +6,11 @@ from fastapi import APIRouter, BackgroundTasks, Depends, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from src.db import SessionLocal, get_db
-from src.errors import AppError
+from src.infrastructure.db import SessionLocal, get_db
+from src.infrastructure.errors import AppError
 from src.models.vector_capacity_job import VectorCapacityJob
 from src.models.vector_capacity_result import VectorCapacityResult
-from src.vector_capacity_benchmark import DEFAULT_STEPS, run_vector_capacity_job
+from src.jobs.vector_capacity_benchmark import DEFAULT_STEPS, run_vector_capacity_job
 
 router = APIRouter()
 

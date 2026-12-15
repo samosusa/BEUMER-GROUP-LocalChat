@@ -1,4 +1,4 @@
-from src.complexity import (
+from src.answering.complexity import (
     DOCUMENT_TIERS,
     TIER_PARAMS,
     measure_complexity,

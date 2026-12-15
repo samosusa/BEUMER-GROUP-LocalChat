@@ -1,7 +1,7 @@
 import pytest
 
-from src import rag_config
-from src.rag_config import RagSettings
+from src.answering import rag_config
+from src.answering.rag_config import RagSettings
 
 
 def test_defaults_are_the_improved_pipeline():

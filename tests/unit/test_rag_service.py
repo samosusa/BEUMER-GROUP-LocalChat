@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 
-from src import rag_config, rag_service
+from src.answering import rag_config, rag_service
 
 
 def retrieved(text="The conveyor speed is 2 meters per second.", score=0.9):

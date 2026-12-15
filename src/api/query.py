@@ -3,9 +3,9 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from src.api.projects import get_project_or_404
-from src.db import get_db
-from src.rag_service import answer
-from src.validation import ROOT, validate_against_schema
+from src.infrastructure.db import get_db
+from src.answering.rag_service import answer
+from src.infrastructure.validation import ROOT, validate_against_schema
 
 
 router = APIRouter()

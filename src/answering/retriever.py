@@ -13,8 +13,8 @@ import numpy as np
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
-from src import rag_config
-from src.fusion import reciprocal_rank_fusion
+from src.answering import rag_config
+from src.answering.fusion import reciprocal_rank_fusion
 from src.ingest.embedder import embed_query, embedding_adapter
 from src.ingest.vector_store import VECTOR_DIR
 from src.models.chunk import Chunk
@@ -103,10 +103,10 @@ def retrieve(
 
     # Not a default parameter value (`embed_fn: ... = embed_query`): that would bind to
     # whatever `embed_query` was at import time, which would silently stop honoring
-    # `monkeypatch.setattr("src.retriever.embed_query", ...)` in tests/unit/test_retriever.py
+    # `monkeypatch.setattr("src.answering.retriever.embed_query", ...)` in tests/unit/test_retriever.py
     # and any other caller that relies on patching the module-level name instead of passing
     # embed_fn. Looking it up here keeps that late-binding intact for every existing caller,
-    # while still letting src/vector_capacity_benchmark.py inject a fake embedder explicitly -
+    # while still letting src/jobs/vector_capacity_benchmark.py inject a fake embedder explicitly -
     # the only safe way to fake retrieval from a background job that may run alongside real
     # traffic in the same process, where mutating a global would corrupt a real query too.
     embed = embed_fn or embed_query
@@ -153,7 +153,7 @@ def retrieve(
         # dimension its vectors live in a different geometric space, so cosine/dot-product
         # scores against it would be meaningless rather than merely stale. Skip it here
         # (rather than in the query step below) so it's excluded before it can ever be
-        # searched, until a re-embed (see src/reindex.py) brings it back in step.
+        # searched, until a re-embed (see src/jobs/reindex.py) brings it back in step.
         if document.embedding_model is not None and document.embedding_model != active_model:
             continue
         index = faiss.read_index(str(index_path))

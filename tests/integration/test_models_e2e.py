@@ -2,8 +2,8 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from src.app import app
-from src.llm_adapter import LLMAdapter
+from src.infrastructure.app import app
+from src.answering.llm_adapter import LLMAdapter
 
 
 client = TestClient(app)

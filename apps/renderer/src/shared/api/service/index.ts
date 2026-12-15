@@ -616,7 +616,7 @@ export async function embeddingBenchmarkHistory(
 
 /**
  * Starts a sweep and returns its job id. No arguments: unlike the two benchmarks above,
- * there is no model or device to choose — see src/vector_capacity_benchmark.py.
+ * there is no model or device to choose — see src/jobs/vector_capacity_benchmark.py.
  */
 export async function startVectorCapacityBenchmark(): Promise<string> {
   const dto = await request('/vector-capacity/benchmark', {

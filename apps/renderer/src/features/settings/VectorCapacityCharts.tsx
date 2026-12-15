@@ -16,7 +16,7 @@ interface VectorCapacityChartsProps {
 
 /**
  * How retrieval, insertion, disk and memory move as document count grows within one sweep -
- * the four axes src/vector_capacity_benchmark.py measures at each checkpoint.
+ * the four axes src/jobs/vector_capacity_benchmark.py measures at each checkpoint.
  *
  * Unlike the other two benchmark cards, there is no device or model axis to compare: the
  * subject under test is the FAISS vector store itself, swept over document count instead. So

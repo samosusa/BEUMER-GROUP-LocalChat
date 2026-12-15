@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from src import conversation_benchmark as bench
-from src.rag_service import Evidence
+from src.jobs import conversation_benchmark as bench
+from src.answering.rag_service import Evidence
 
 
 def passage(title, text, doc_id=1, score=0.8):
@@ -98,7 +98,7 @@ def test_a_replayed_conversation_carries_history_and_focus_like_the_api(monkeypa
 
 @pytest.mark.parametrize("variant", list(bench.VARIANTS))
 def test_run_conversations_applies_and_restores_each_variant(monkeypatch, variant):
-    from src import rag_config
+    from src.answering import rag_config
 
     applied = []
     monkeypatch.setattr(bench, "run_conversation", lambda db, c, v, answers, judge: applied.append(rag_config.get()) or [])

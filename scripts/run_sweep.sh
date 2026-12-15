@@ -79,7 +79,7 @@ while IFS= read -r line; do
 done < "$LIST"
 
 if ! curl -s --max-time 10 "$API/models" > /dev/null; then
-  log "FATAL: no API at $API - start it:  uvicorn src.app:app --port 8000"
+  log "FATAL: no API at $API - start it:  uvicorn src.infrastructure.app:app --port 8000"
   exit 1
 fi
 log "API up at $API. Machine: $MACHINE. Watching ${#NAMES[@]} models from models.txt."

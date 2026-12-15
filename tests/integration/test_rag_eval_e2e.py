@@ -2,9 +2,9 @@ import json
 
 from fastapi.testclient import TestClient
 
-from src.app import app
-from src.db import SessionLocal
-from src.llm_adapter import llm_adapter
+from src.infrastructure.app import app
+from src.infrastructure.db import SessionLocal
+from src.answering.llm_adapter import llm_adapter
 
 client = TestClient(app)
 
@@ -12,10 +12,10 @@ client = TestClient(app)
 def test_rag_eval_runs_against_ingested_documents_and_stores_results(monkeypatch, tmp_path):
     import src.api.ingest as ingest_api
     import src.api.rag_eval as rag_eval_api
-    import src.rag_service as rag_service
-    import src.retriever as retriever
+    import src.answering.rag_service as rag_service
+    import src.answering.retriever as retriever
     from src.ingest.pipeline import run_pipeline
-    from src.rag_eval import run_rag_eval_job
+    from src.jobs.rag_eval import run_rag_eval_job
 
     def fake_process_upload(
         job_id: int, title: str, path: str, project_id: int | None = None, also_general: bool = False

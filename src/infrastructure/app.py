@@ -30,16 +30,16 @@ from src.api.projects import router as projects_router
 from src.api.query import router as query_router
 from src.api.rag_eval import router as rag_eval_router
 from src.api.vector_capacity import router as vector_capacity_router
-from src.benchmark_seed import seed_from_csv
-from src.db import SessionLocal
-from src.errors import (
+from src.jobs.benchmark_seed import seed_from_csv
+from src.infrastructure.db import SessionLocal
+from src.infrastructure.errors import (
     AppError,
     app_error_handler,
     http_exception_handler,
     request_validation_handler,
     unhandled_error_handler,
 )
-from src.llm_adapter import load_model
+from src.answering.llm_adapter import load_model
 
 
 app = FastAPI(

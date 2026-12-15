@@ -1,5 +1,5 @@
-from src.benchmark import BENCHMARK_PROMPTS, run_one
-from src.complexity import TIERS, measure_complexity
+from src.jobs.benchmark import BENCHMARK_PROMPTS, run_one
+from src.answering.complexity import TIERS, measure_complexity
 
 
 def test_benchmark_prompts_cover_every_complexity_tier():
@@ -13,7 +13,7 @@ def test_benchmark_prompts_actually_land_on_their_labelled_tier():
 
 
 def test_run_one_skips_gpu_without_support_but_still_tags_complexity(monkeypatch):
-    monkeypatch.setattr("src.benchmark.gpu_available", lambda: False)
+    monkeypatch.setattr("src.jobs.benchmark.gpu_available", lambda: False)
     prompt_spec = BENCHMARK_PROMPTS[0]
 
     from pathlib import Path

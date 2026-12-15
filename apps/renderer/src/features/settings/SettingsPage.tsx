@@ -960,7 +960,7 @@ function EmbeddingBenchmarkCard() {
  * How many documents the vector store can hold before retrieval and insertion slow down -
  * swept over a fixed set of document-count checkpoints rather than a model or device choice,
  * since the subject under test is the FAISS vector store itself (see
- * src/vector_capacity_benchmark.py). No picker: there is nothing to choose.
+ * src/jobs/vector_capacity_benchmark.py). No picker: there is nothing to choose.
  */
 function VectorCapacityBenchmarkCard() {
   const benchmark = useVectorCapacityBenchmark();

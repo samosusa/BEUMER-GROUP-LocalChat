@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from src import benchmark
+from src.jobs import benchmark
 
 
 @pytest.fixture(autouse=True)

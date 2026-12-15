@@ -4,7 +4,7 @@ and generation budget per-query instead of the single fixed TOP_K/max_tokens pai
 Deliberately not model-based: this runs before retrieval, has to stay sub-millisecond,
 and must work fully offline like the rest of the app. Swapping the active GGUF model
 per-query is not in scope here - LLMAdapter.set_active() is a blocking unload+reload
-that takes seconds (see src/llm_adapter.py), so routing operates on retrieval/generation
+that takes seconds (see src/answering/llm_adapter.py), so routing operates on retrieval/generation
 parameters against whichever model is already loaded, not on model choice itself.
 """
 

@@ -620,7 +620,7 @@ export const SETTINGS: Settings = {
 
 /**
  * The three prompts every benchmark run measures, mirroring BENCHMARK_PROMPTS in
- * src/benchmark.py.
+ * src/jobs/benchmark.py.
  *
  * This is the shape that matters: a run is models x devices x PROMPTS, so ONE model on ONE
  * device produces THREE rows. A fixture with a single row per combination let charts read

@@ -3,7 +3,7 @@ from datetime import datetime
 from sqlalchemy import DateTime, Float, ForeignKey, Integer
 from sqlalchemy.orm import Mapped, mapped_column
 
-from src.db import Base
+from src.infrastructure.db import Base
 
 
 class VectorCapacityResult(Base):

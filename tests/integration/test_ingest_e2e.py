@@ -3,8 +3,8 @@ from pathlib import Path
 import faiss
 from fastapi.testclient import TestClient
 
-from src.app import app
-from src.db import SessionLocal
+from src.infrastructure.app import app
+from src.infrastructure.db import SessionLocal
 from src.models.chunk import Chunk
 from src.models.document import Document
 

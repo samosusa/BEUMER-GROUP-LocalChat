@@ -11,9 +11,9 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from src.app import app
-from src.db import Base, get_db
-from src.llm_adapter import llm_adapter
+from src.infrastructure.app import app
+from src.infrastructure.db import Base, get_db
+from src.answering.llm_adapter import llm_adapter
 from src.models.chunk import Chunk
 from src.models.document import Document
 

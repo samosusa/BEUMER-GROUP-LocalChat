@@ -384,7 +384,7 @@ export const ModelBenchmarkRowSchema = z.object({
   /**
    * Which of the fixed benchmark prompts this row measured.
    *
-   * A run is models x devices x PROMPTS (see src/benchmark.py), so one model on one device
+   * A run is models x devices x PROMPTS (see src/jobs/benchmark.py), so one model on one device
    * produces SEVERAL rows, not one. Anything that reads a model's speed off a single row
    * is reading one question's timing and calling it the model's - and since the prompt set
    * is ordered simple-first, it would systematically report the easiest case.
@@ -491,7 +491,7 @@ export type EmbeddingBenchmarkRun = z.infer<typeof EmbeddingBenchmarkRunSchema>;
  * benchmarks above — this one has a single fixed subject (the FAISS vector store itself) and
  * sweeps document count instead. Documents are inserted with fake, correctly-dimensioned
  * embeddings into a throwaway database and vector directory, never the real corpus — see
- * src/vector_capacity_benchmark.py.
+ * src/jobs/vector_capacity_benchmark.py.
  */
 export const VectorCapacityStepSchema = z.object({
   /** Cumulative documents inserted by this checkpoint. */

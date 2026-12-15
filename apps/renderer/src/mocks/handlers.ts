@@ -579,7 +579,7 @@ export const handlers = [
 
   http.post(route(routes.vectorCapacity()), async () => {
     // A real sweep inserts thousands of documents one at a time and can run for minutes -
-    // see src/vector_capacity_benchmark.py. The mock simulates that as an already-finished
+    // see src/jobs/vector_capacity_benchmark.py. The mock simulates that as an already-finished
     // run against the fixed sample steps, same tradeoff as the benchmark and embedding-
     // benchmark POST handlers above.
     await delay(1_500);
@@ -734,7 +734,7 @@ function scale(value: number | null, factor: number): number | null {
  *
  * Same deterministic-drift rule as `benchmarkHistory`/`embeddingHistory` above, but drifting
  * the OPPOSITE direction on purpose: this benchmark exists to catch a regression in
- * src/retriever.py's glob-and-merge retrieval, so the history reads as the fix landing two
+ * src/answering/retriever.py's glob-and-merge retrieval, so the history reads as the fix landing two
  * runs ago - latency per step improving - rather than everything simply getting faster over
  * time for no reason, which a reader would rightly distrust.
  */
@@ -858,7 +858,7 @@ function degradeRagEvalRow(row: RagEvalRow, at: string): RagEvalRow {
   };
 }
 
-/** Mirrors src/rag_eval.py summarize_results, so a mutated row set keeps a consistent summary. */
+/** Mirrors src/jobs/rag_eval.py summarize_results, so a mutated row set keeps a consistent summary. */
 function summarizeRagEvalRows(rows: RagEvalRow[]): RagEvalSummary {
   const bucket = (subset: RagEvalRow[]) => {
     const total = subset.length;
@@ -910,7 +910,7 @@ function scheduleIngestion(documentId: string): void {
       document.status = 'indexed';
       document.progress = null;
       document.indexedAt = new Date().toISOString();
-      // The real pipeline sets this from the parsed text (src/complexity.py); the mock has
+      // The real pipeline sets this from the parsed text (src/answering/complexity.py); the mock has
       // no text to score, so it picks a plausible tier rather than leaving it null forever.
       document.complexityTier = 'moderate';
       document.complexityScore = 11;

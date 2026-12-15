@@ -28,7 +28,7 @@
 }
 
 .category {
-  fill: var(--text-secondary);
+  fill: var(--text-body);
   font-family: var(--font-sans);
   font-size: 11px;
 }
@@ -42,7 +42,7 @@
  */
 .capLabel,
 .endLabel {
-  fill: var(--text-secondary);
+  fill: var(--text-body);
   font-family: var(--font-mono);
   font-size: 10px;
   font-variant-numeric: tabular-nums;
@@ -175,14 +175,14 @@
 
 /* A value riding its own mark. Text tokens, never the series colour. */
 .valueLabel {
-  fill: var(--text-secondary);
+  fill: var(--text-body);
   font-family: var(--font-mono);
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
 
 .pointLabel {
-  fill: var(--text-secondary);
+  fill: var(--text-body);
   font-family: var(--font-sans);
   font-size: 11px;
 }

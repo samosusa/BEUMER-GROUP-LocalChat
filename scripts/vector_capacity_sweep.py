@@ -1,7 +1,7 @@
 """Capacity sweep for the FAISS-backed vector store: how insertion speed, disk usage, and
 retrieval latency change as the number of ingested *documents* grows.
 
-This is the CLI entry point; the sweep itself lives in src/vector_capacity_benchmark.py,
+This is the CLI entry point; the sweep itself lives in src/jobs/vector_capacity_benchmark.py,
 shared with the background job behind Settings > Benchmarks in the app (POST
 /vector-capacity/benchmark) - see that module's docstring for the full rationale (fake,
 correctly-dimensioned embeddings; an isolated database and vector directory per run). The one
@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.vector_capacity_benchmark import (  # noqa: E402
+from src.jobs.vector_capacity_benchmark import (  # noqa: E402
     DEFAULT_STEPS,
     QUERIES_PER_STEP,
     QUERY_TOP_K,

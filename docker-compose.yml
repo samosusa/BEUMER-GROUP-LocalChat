@@ -10,7 +10,7 @@
 # by `npm run package`; these exist so the interface and the service can be reviewed by
 # anyone without a Node toolchain, a model or a GPU.
 services:
-  # The FastAPI RAG service (src/app.py): SQLite, FAISS, embeddings, local LLM.
+  # The FastAPI RAG service (src/infrastructure/app.py): SQLite, FAISS, embeddings, local LLM.
   app:
     build:
       context: .

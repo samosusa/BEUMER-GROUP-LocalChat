@@ -7,7 +7,7 @@ A conversational RAG turn has two consumers, and they need different things:
 
   generation  needs the DIALOGUE, so pronouns resolve and the reply reads as a reply.
 
-src/rag_service.py already gives generation what it needs, by putting the recent turns in
+src/answering/rag_service.py already gives generation what it needs, by putting the recent turns in
 the prompt. This module exists for the other half, which concatenating prior questions onto
 the new one cannot do: an embedding of "Who is Samo Susa?\nWhat are his hobbies?" is a
 single vector averaging two questions, so it lands between them and ranks documents about
@@ -29,7 +29,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from src import llm_adapter, rag_config
+from src.answering import llm_adapter, rag_config
 
 # The rewrite is one short question. Past this, the model has stopped following the
 # instruction and started answering instead.
@@ -217,7 +217,7 @@ def _render_for_rewrite(history: list[tuple[str, str]], mode: str | None = None)
     extraction task, and tying them together would mean every change to the answer prompt
     silently re-tunes the rewriter too.
 
-    "compact" (the default, see src/rag_config.py) reduces each earlier question to its
+    "compact" (the default, see src/answering/rag_config.py) reduces each earlier question to its
     subject and each earlier answer to its first sentence; "full" passes both verbatim."""
     mode = mode or rag_config.get().history_mode
     # A turn that found nothing has an empty answer: what was asked still says who or what

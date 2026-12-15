@@ -177,7 +177,7 @@ function TurnTimings({ timings }: { timings: NonNullable<Message['timings']> }) 
 
 /**
  * How hard the question behind this turn was judged to be, per the service's offline
- * heuristic (src/complexity.py) — not a model self-assessment. Shown regardless of whether
+ * heuristic (src/answering/complexity.py) — not a model self-assessment. Shown regardless of whether
  * the turn found evidence, since a refusal is exactly when "was this a fair question"
  * matters most.
  */

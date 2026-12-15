@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import pytest
 
-from src import rag_config
-from src.conversation_context import (
+from src.answering import rag_config
+from src.answering.conversation_context import (
     _validate_rewrite,
     extract_subject,
     first_sentence,

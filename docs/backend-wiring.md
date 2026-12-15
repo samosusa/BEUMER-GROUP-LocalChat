@@ -17,7 +17,7 @@ the worst of both worlds: it looks like it works, and the numbers on screen are 
 # terminal 1 — the service
 python -m pip install -r requirements.txt
 python scripts/db_migrate.py up
-python -m uvicorn src.app:app --reload
+python -m uvicorn src.infrastructure.app:app --reload
 
 # terminal 2 — the interface
 npm run dev:live
@@ -105,13 +105,13 @@ own `project_id` and nothing else.
 **Model benchmark and retrieval evaluation are different measurements.** Both are wired
 now, and conflating them in the report is the easiest mistake to make.
 
-The **model benchmark** (`src/benchmark.py`) answers "which model can this machine run, and
+The **model benchmark** (`src/jobs/benchmark.py`) answers "which model can this machine run, and
 how fast". It never touches the index, the corpus or FAISS: the context is pasted inline, so
 nothing it reports says anything about retrieval quality. It measures every installed model
 on every available device against three questions of rising difficulty, and records the CPU
 and GPU names so runs from different machines can be told apart in the charts.
 
-The **retrieval evaluation** (`src/rag_eval.py`, `data/eval/rag_qa_pairs.json`) answers "does
+The **retrieval evaluation** (`src/jobs/rag_eval.py`, `data/eval/rag_qa_pairs.json`) answers "does
 the system find the right passage". It replays a labelled question set through the real
 index and records, per question, whether the expected document came back in the citations
 and what the active model made of the answer. Retrieval hit rate is objective. The judge
@@ -158,7 +158,7 @@ does not send them.
 
 ## Asks for the service, in order of value
 
-0. **Install `CORSMiddleware`.** `src/app.py` has none, so a browser refuses every
+0. **Install `CORSMiddleware`.** `src/infrastructure/app.py` has none, so a browser refuses every
    cross-origin call to the service before sending it. Development works around this by
    proxying through the Vite dev server, but the packaged app loads from `app://` and has
    no proxy — it cannot talk to the service at all until this exists.

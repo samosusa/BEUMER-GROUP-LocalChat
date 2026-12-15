@@ -4,7 +4,7 @@ from datetime import datetime
 import pytest
 
 from src.models.rag_eval_result import RagEvalResult
-from src.rag_eval import (
+from src.jobs.rag_eval import (
     DatasetNotFoundError,
     describe_datasets,
     judge,
@@ -107,7 +107,7 @@ def test_judge_returns_none_when_there_is_no_answer_to_grade():
 
 
 def test_judge_parses_the_models_verdict_word(monkeypatch):
-    monkeypatch.setattr("src.rag_eval.llm_adapter.generate", lambda prompt, max_tokens: "  CORRECT\n")
+    monkeypatch.setattr("src.jobs.rag_eval.llm_adapter.generate", lambda prompt, max_tokens: "  CORRECT\n")
 
     verdict, detail = judge("q", "expected", "actual")
 
@@ -116,7 +116,7 @@ def test_judge_parses_the_models_verdict_word(monkeypatch):
 
 
 def test_judge_falls_back_to_error_on_unparseable_output(monkeypatch):
-    monkeypatch.setattr("src.rag_eval.llm_adapter.generate", lambda prompt, max_tokens: "I'm not sure")
+    monkeypatch.setattr("src.jobs.rag_eval.llm_adapter.generate", lambda prompt, max_tokens: "I'm not sure")
 
     verdict, detail = judge("q", "expected", "actual")
 
@@ -128,7 +128,7 @@ def test_judge_reports_generation_failures_as_error(monkeypatch):
     def boom(prompt, max_tokens):
         raise RuntimeError("model not loaded")
 
-    monkeypatch.setattr("src.rag_eval.llm_adapter.generate", boom)
+    monkeypatch.setattr("src.jobs.rag_eval.llm_adapter.generate", boom)
 
     verdict, detail = judge("q", "expected", "actual")
 
@@ -189,13 +189,13 @@ def test_summarize_results_handles_no_rows_without_dividing_by_zero():
 
 def test_judge_does_not_read_incorrect_as_correct(monkeypatch):
     monkeypatch.setattr(
-        "src.rag_eval.llm_adapter.generate", lambda prompt, max_tokens: "INCORRECT. The generated answer is"
+        "src.jobs.rag_eval.llm_adapter.generate", lambda prompt, max_tokens: "INCORRECT. The generated answer is"
     )
 
     assert judge("q", "expected", "actual")[0] == "incorrect"
 
 
 def test_the_judge_prompt_ends_on_a_cue_for_the_verdict():
-    from src.rag_eval import JUDGE_PROMPT
+    from src.jobs.rag_eval import JUDGE_PROMPT
 
     assert JUDGE_PROMPT.rstrip().endswith("Verdict:")

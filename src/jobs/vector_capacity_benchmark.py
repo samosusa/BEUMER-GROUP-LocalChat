@@ -2,7 +2,7 @@
 retrieval latency change as the number of ingested *documents* grows.
 
 src/ingest/vector_store.py keeps one FAISS index file per document rather than one shared
-index, and src/retriever.py's retrieve() answers every query by globbing every one of those
+index, and src/answering/retriever.py's retrieve() answers every query by globbing every one of those
 files, loading each with faiss.read_index, searching it, and merge-sorting the results in
 Python. That makes document *count* - not just total chunk count - the axis most likely to
 make things slow. This module drives the real pipeline (src/ingest/pipeline.run_pipeline) to
@@ -18,7 +18,7 @@ SQLite database and vector directory created just for the run, never the app's o
 data/app.db / data/vectors/. That isolation is not just about keeping synthetic documents out
 of a real corpus (though it does that too): a background job sharing those with real traffic
 could not safely fake its embeddings at all, because mutating `os.environ` or monkeypatching
-`src.retriever.embed_query` for the run's duration would corrupt any real ingestion or chat
+`src.answering.retriever.embed_query` for the run's duration would corrupt any real ingestion or chat
 query a user makes while the job is in flight. Passing a fake embedder explicitly to
 `run_pipeline()` and `retrieve()` - both accept one - means the sweep never touches global
 state, so it is safe to run alongside real traffic in the same process.
@@ -42,7 +42,7 @@ import numpy as np
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from src.db import Base
+from src.infrastructure.db import Base
 from src.ingest.embedder import embedding_adapter
 from src.ingest.pipeline import run_pipeline
 from src.ingest.vector_store import FaissVectorStore
@@ -50,9 +50,9 @@ from src.models.ingestion_job import IngestionJob
 from src.models.project import Project  # noqa: F401 - registers `projects`; Document FKs into it
 from src.models.vector_capacity_job import VectorCapacityJob
 from src.models.vector_capacity_result import VectorCapacityResult
-from src.retriever import retrieve
+from src.answering.retriever import retrieve
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 CAPACITY_RUNS_DIR = ROOT / "data" / "capacity_runs"
 
 DEFAULT_STEPS: tuple[int, ...] = (100, 500, 1000, 2500, 5000)

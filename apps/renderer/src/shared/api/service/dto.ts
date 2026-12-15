@@ -33,7 +33,7 @@ export const ServiceHealth = z.object({ status: z.string() });
 // Documents — GET/POST/DELETE /docs
 // ---------------------------------------------------------------------------
 
-/** Matches src/complexity.py's tiers; shared verbatim between documents and messages. */
+/** Matches src/answering/complexity.py's tiers; shared verbatim between documents and messages. */
 export const ServiceComplexityTier = z.enum(['simple', 'moderate', 'complex']);
 export type ServiceComplexityTier = z.infer<typeof ServiceComplexityTier>;
 
